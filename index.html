@@ -5,111 +5,319 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#100b20">
-<title>Crescent Browser - Browse Beyond</title>
-<meta name="description" content="Meet Crescent Browser for Android. A modern browser with privacy-focused features, ad blocking and a clean browsing experience.">
+
+<title>Crescent Browser | Browse Beyond Boundaries</title>
+<meta name="description" content="Discover Crescent Browser, an Android browser by Crescent Enterprises. Enjoy modern browsing, privacy tools, ad blocking and a cleaner web experience.">
+<meta name="keywords" content="Crescent Browser, Android Browser, Made in India, Privacy Browser, Ad Blocker, Crescent Enterprises">
+<meta name="author" content="Crescent Enterprises">
+<meta name="robots" content="index, follow">
+
+<meta property="og:title" content="Crescent Browser">
+<meta property="og:description" content="Browse Beyond Boundaries. A modern Android browser by Crescent Enterprises.">
+<meta property="og:type" content="website">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,Helvetica,sans-serif;background:#100b20;color:#fff;line-height:1.6}
-nav{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;border-bottom:1px solid #302442}
-.logo{font-size:22px;font-weight:800}
-.logo span{color:#d77aff}
-nav a{color:#ddd;text-decoration:none;margin-left:20px;font-size:14px}
-.hero{text-align:center;padding:90px 20px 75px;background:radial-gradient(ellipse at top,#482064 0%,#100b20 65%)}
-.moon{font-size:65px;margin-bottom:15px}
-h1{font-size:clamp(38px,8vw,65px);line-height:1.12;margin-bottom:18px}
-h1 span{background:linear-gradient(90deg,#b36bff,#ff78c8);-webkit-background-clip:text;color:transparent}
-.hero p{color:#c7bdd5;max-width:580px;margin:0 auto 28px;font-size:17px}
-.btn{display:inline-block;background:linear-gradient(100deg,#9b55ed,#ed68ba);color:white;text-decoration:none;padding:14px 27px;border-radius:30px;font-weight:bold;margin:7px}
-.btn.secondary{background:transparent;border:1px solid #a77bc7}
-section{padding:65px 7%}
-.section-title{text-align:center;font-size:30px;margin-bottom:12px}
-.sub{text-align:center;color:#aaa;margin-bottom:35px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.card{background:#1c1430;border:1px solid #39264d;border-radius:18px;padding:25px}
-.card .ico{font-size:30px;margin-bottom:12px}
-.card h3{margin-bottom:8px}
-.card p{color:#bdb2ca;font-size:14px}
-.about{text-align:center;background:#171027}
-.about p{max-width:700px;margin:15px auto;color:#c7bdd5}
-.download{text-align:center;background:linear-gradient(120deg,#29143e,#171027)}
-.download p{color:#c7bdd5;margin:12px auto 20px}
-footer{text-align:center;padding:28px 15px;border-top:1px solid #302442;color:#998da8;font-size:13px}
-footer a{color:#d78aff;text-decoration:none}
-@media(max-width:600px){nav{padding:16px 5%}nav a{margin-left:10px;font-size:12px}.hero{padding-top:65px}section{padding:50px 6%}}
+:root{
+ --bg:#0d081a;
+ --panel:#171027;
+ --purple:#a855f7;
+ --pink:#ec4899;
+ --text:#f8f5ff;
+ --muted:#b9b1ca;
+ --border:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ line-height:1.7;
+}
+a{color:inherit;text-decoration:none}
+nav{
+ position:sticky;top:0;z-index:10;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:17px 7%;background:rgba(13,8,26,.96);
+ border-bottom:1px solid var(--border);
+}
+.logo{font-size:24px;font-weight:800}
+.logo span,.gradient{
+ background:linear-gradient(90deg,var(--purple),var(--pink));
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.navlinks{display:flex;gap:24px;color:var(--muted);font-size:14px}
+.menu{display:none;background:none;color:white;border:0;font-size:25px}
+.hero{
+ min-height:690px;padding:90px 20px 100px;
+ text-align:center;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(ellipse at 50% 35%,#45205e 0%,#1b102d 40%,#0d081a 75%);
+}
+.hero-inner{max-width:850px}
+.moon{font-size:95px;line-height:1.4}
+.hero h1{font-size:clamp(42px,8vw,76px);line-height:1.1;margin:15px 0 22px}
+.hero p{font-size:19px;color:var(--muted);max-width:650px;margin:auto}
+.buttons{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;margin-top:35px}
+.btn{
+ display:inline-block;padding:15px 27px;border-radius:50px;
+ font-weight:bold;border:1px solid var(--purple);
+ transition:.2s;
+}
+.btn.primary{background:linear-gradient(100deg,var(--purple),var(--pink));border:0}
+.btn:hover{transform:translateY(-3px);opacity:.9}
+.india{margin-top:26px;color:#d5cde2;font-size:14px}
+section{padding:80px 7%;scroll-margin-top:70px}
+.section-title{text-align:center;font-size:34px;margin-bottom:15px}
+.section-sub{text-align:center;color:var(--muted);max-width:650px;margin:0 auto 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:18px;padding:25px;
+}
+.card .icon{font-size:32px;margin-bottom:12px}
+.card h3{margin-bottom:9px}
+.card p{color:var(--muted);font-size:14px}
+.alt{background:#120c20}
+.download-box{
+ max-width:750px;margin:auto;text-align:center;
+ background:linear-gradient(140deg,#25123d,#171027);
+ border:1px solid #70439a;border-radius:25px;padding:40px 22px;
+}
+.version{color:#d9a6ff;margin:12px 0}
+.small{font-size:13px;color:var(--muted)}
+.content{max-width:900px;margin:auto}
+.content h3{margin:28px 0 8px;color:#e6b7ff}
+.content p,.content li{color:var(--muted);margin-bottom:12px}
+.content ul{padding-left:23px}
+.notice{
+ background:#251b35;border-left:4px solid var(--purple);
+ padding:17px;border-radius:8px;margin:20px 0;color:var(--muted);
+}
+footer{padding:45px 7%;border-top:1px solid var(--border);text-align:center}
+footer p{color:var(--muted);font-size:13px;margin:8px}
+.footerlinks{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin:20px}
+footer a{color:#d5a2ff}
+@media(max-width:650px){
+ .navlinks{display:none;position:absolute;top:65px;left:0;right:0;background:#171027;padding:20px;flex-direction:column}
+ .navlinks.open{display:flex}
+ .menu{display:block}
+ .hero{min-height:600px}
+ section{padding:65px 6%}
+}
 </style>
 </head>
 
 <body>
+
 <nav>
-  <div class="logo">🌙 Crescent<span> Browser</span></div>
-  <div>
-    <a href="#features">Features</a>
-    <a href="#about">About</a>
-  </div>
+ <a href="#home" class="logo">🌙 Crescent <span>Browser</span></a>
+ <button class="menu" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+ <div class="navlinks">
+  <a href="#features">Features</a>
+  <a href="#download">Download</a>
+  <a href="#about">About</a>
+  <a href="#privacy">Privacy Policy</a>
+  <a href="#contact">Contact</a>
+ </div>
 </nav>
 
-<header class="hero">
+<header class="hero" id="home">
+ <div class="hero-inner">
   <div class="moon">🌙</div>
-  <h1>Browse Beyond<br><span>Boundaries.</span></h1>
-  <p>A modern Android browser built for a cleaner, smarter and more comfortable web experience.</p>
-  <a class="btn" href="https://github.com/khans98297-cell/crescent-browser/releases/tag/v1.0.0">Download for Android</a>
-  <a class="btn secondary" href="#features">Explore Features</a>
+  <h1>Browse Beyond <span class="gradient">Boundaries.</span></h1>
+  <p>A modern Android browser designed for a cleaner, smarter and more comfortable web experience.</p>
+  <div class="buttons">
+   <a class="btn primary" href="https://github.com/khans98297-cell/crescent-browser/releases/download/v1.0.0/CrescentBrowser-1.0.0-build1.apk">Download for Android ↓</a>
+   <a class="btn" href="#features">Explore Features</a>
+  </div>
+  <div class="india">🇮🇳 Proudly made in India · An initiative by Crescent Enterprises</div>
+ </div>
 </header>
 
 <section id="features">
-  <h2 class="section-title">Designed for Your Browsing</h2>
-  <p class="sub">Everything you need for your everyday web experience.</p>
-  <div class="cards">
-    <div class="card">
-      <div class="ico">🛡️</div>
-      <h3>Privacy Features</h3>
-      <p>Privacy-focused browsing tools to give you more control over your experience.</p>
-    </div>
-    <div class="card">
-      <div class="ico">🚫</div>
-      <h3>Ad Blocking</h3>
-      <p>Built-in ad and pop-up blocking for a cleaner browsing experience.</p>
-    </div>
-    <div class="card">
-      <div class="ico">📑</div>
-      <h3>Smart Tabs</h3>
-      <p>Open and manage multiple websites with convenient tab browsing.</p>
-    </div>
-    <div class="card">
-      <div class="ico">⬇️</div>
-      <h3>Download Manager</h3>
-      <p>Manage your downloads from one convenient place.</p>
-    </div>
-    <div class="card">
-      <div class="ico">🔖</div>
-      <h3>Bookmarks & History</h3>
-      <p>Keep your favourite websites and revisit pages you've browsed.</p>
-    </div>
-    <div class="card">
-      <div class="ico">🕶️</div>
-      <h3>Incognito Mode</h3>
-      <p>Use a private browsing session when you don't want browsing history saved.</p>
-    </div>
+ <h2 class="section-title">Designed for Better Browsing</h2>
+ <p class="section-sub">Useful browsing tools brought together in one modern Android experience.</p>
+ <div class="grid">
+  <div class="card"><div class="icon">🛡️</div><h3>Privacy Protection</h3><p>Privacy-focused browsing features and configurable website controls.</p></div>
+  <div class="card"><div class="icon">🚫</div><h3>Built-in Ad Blocker</h3><p>Helps block supported advertisements and unwanted web content.</p></div>
+  <div class="card"><div class="icon">🔒</div><h3>Incognito Mode</h3><p>Browse in a private session designed not to retain normal browsing history.</p></div>
+  <div class="card"><div class="icon">📑</div><h3>Multiple Tabs</h3><p>Open and manage multiple websites in one browser.</p></div>
+  <div class="card"><div class="icon">⬇️</div><h3>Download Manager</h3><p>Manage supported downloads from a dedicated download manager.</p></div>
+  <div class="card"><div class="icon">⭐</div><h3>Bookmarks & History</h3><p>Keep favourite websites and revisit previously visited pages.</p></div>
+  <div class="card"><div class="icon">🤖</div><h3>AI Info</h3><p>Discover links to popular artificial intelligence services in one place.</p></div>
+  <div class="card"><div class="icon">🌙</div><h3>Crescent Design</h3><p>A modern interface inspired by the Crescent identity.</p></div>
+ </div>
+</section>
+
+<section class="alt" id="download">
+ <div class="download-box">
+  <div class="moon" style="font-size:60px">🌙</div>
+  <h2>Get Crescent Browser</h2>
+  <p class="version">Version 1.0.0 · Android</p>
+  <p class="section-sub">Download the current public release from our official GitHub repository.</p>
+  <a class="btn primary" href="https://github.com/khans98297-cell/crescent-browser/releases/download/v1.0.0/CrescentBrowser-1.0.0-build1.apk">Download APK</a>
+  <p class="small" style="margin-top:18px">APK is hosted on GitHub Releases. Android may ask you to allow installation from your browser. Only install applications you trust.</p>
+  <p class="small" style="margin-top:12px"><a href="https://github.com/khans98297-cell/crescent-browser/releases">View all releases and updates ↗</a></p>
+ </div>
+</section>
+
+<section id="about">
+ <h2 class="section-title">About Crescent Browser</h2>
+ <div class="content">
+  <p>Crescent Browser is an Android web browser project created to provide a modern and convenient browsing experience.</p>
+  <p>The project brings together browsing, tabs, bookmarks, browsing history, downloads, privacy tools and access to AI information services.</p>
+  <p><strong>Ownership:</strong> Crescent Browser is owned and managed by Crescent Enterprises.</p>
+  <p><strong>Origin:</strong> Made in India 🇮🇳</p>
+  <p><strong>Platform:</strong> Android.</p>
+  <p><strong>Official source:</strong> <a href="https://github.com/khans98297-cell/crescent-browser">Crescent Browser on GitHub</a>.</p>
+ </div>
+</section>
+
+<section class="alt" id="privacy">
+ <h2 class="section-title">Privacy Policy</h2>
+ <p class="section-sub">Crescent Browser · Last updated: 30 December 2026</p>
+ <div class="content">
+  <div class="notice">Our goal is to respect user privacy and provide clear information about how the browser and its features work. Please read this policy before using the application.</div>
+
+  <h3>1. About This Policy</h3>
+  <p>This Privacy Policy describes the privacy considerations associated with Crescent Browser, an Android application owned and managed by Crescent Enterprises. It explains the types of information that may be involved when you use the application and its features.</p>
+
+  <h3>2. Information and Local Storage</h3>
+  <p>Browser features may store information locally on your device, including bookmarks, browsing history, tabs, preferences, downloads information and website data, depending on the features you use and your settings.</p>
+  <p>Information stored locally may remain on your device until you delete it, clear browser data, uninstall the application or use another relevant device setting.</p>
+
+  <h3>3. Personal Information</h3>
+  <p>Crescent Browser does not require you to create a Crescent Browser account to use its basic browsing features. The browser is designed to avoid unnecessary collection of personal information.</p>
+  <p>Do not assume that browsing a website through Crescent Browser makes that website unable to identify you. Websites may collect information directly through their own services.</p>
+
+  <h3>4. Browsing Data and Websites</h3>
+  <p>When you visit a website, the website and its hosting or service providers may receive information such as your IP address, browser details, requested page and information stored through cookies or similar technologies.</p>
+  <p>Website operators determine their own data practices. Crescent Browser cannot control how third-party websites process information.</p>
+
+  <h3>5. Cookies and Website Storage</h3>
+  <p>Websites may use cookies, cache, local storage and other technologies to maintain sessions, remember preferences and provide website functionality. Available browser settings may allow you to manage or clear supported website data.</p>
+
+  <h3>6. Advertising and Tracker Protection</h3>
+  <p>Crescent Browser includes ad-blocking and tracker-protection features intended to block supported advertising and tracking requests. These protections may not block every advertisement, tracker, website script or tracking method.</p>
+  <p>Ad blocking does not guarantee anonymity or complete protection against tracking.</p>
+
+  <h3>7. Downloads and Files</h3>
+  <p>When you download files, the browser may use Android storage and download capabilities. Downloaded files are saved according to your device settings and the permissions granted. You are responsible for checking files before opening or installing them.</p>
+
+  <h3>8. AI Information and Third-Party Services</h3>
+  <p>The AI Info section provides access to third-party AI websites and services. These services are operated by their respective providers, not Crescent Enterprises.</p>
+  <p>If you visit or sign in to a third-party AI service, that provider may collect and process information under its own privacy policy and terms. Review those policies before sharing personal or confidential information.</p>
+
+  <h3>9. Permissions</h3>
+  <p>Android permissions may be requested when necessary for particular browser features, such as downloading files or accessing supported device functionality. Permissions and their availability depend on the application version and Android system.</p>
+  <p>You can review and manage application permissions through Android Settings.</p>
+
+  <h3>10. Analytics and Tracking</h3>
+  <p>This website does not intentionally embed third-party advertising or analytics tracking scripts. The application's actual analytics, diagnostic and network behaviour should be assessed against the specific version installed on your device.</p>
+
+  <h3>11. Data Security</h3>
+  <p>We aim to use appropriate measures to protect the application and its local data. However, no application, device or internet transmission can be guaranteed to be completely secure.</p>
+  <p>Keep your device updated, use a screen lock and avoid entering sensitive information on websites you do not trust.</p>
+
+  <h3>12. Children's Privacy</h3>
+  <p>Crescent Browser is not specifically designed to collect personal information from children. Parents and guardians should supervise children's internet use and review the privacy policies of websites and services accessed through the browser.</p>
+
+  <h3>13. Data Retention and Deletion</h3>
+  <p>Locally stored browser data can generally be managed through available browser controls and Android application settings. Clearing data or uninstalling the application may remove locally stored information. Downloaded files may need to be deleted separately.</p>
+  <p>Information independently collected by third-party websites must be managed directly with those providers.</p>
+
+  <h3>14. International Users</h3>
+  <p>Crescent Browser is developed in India. Users accessing websites or third-party services may be subject to the laws and privacy practices applicable to those services and their locations.</p>
+
+  <h3>15. Changes to This Policy</h3>
+  <p>This policy may be updated when the application, its features or applicable legal requirements change. The latest version will be published on this website with an updated revision date.</p>
+
+  <h3>16. Contact</h3>
+  <p>For privacy-related questions, requests or concerns, contact Crescent Enterprises using the official contact details published on this website or through the official project repository.</p>
+ </div>
+</section>
+
+<section id="terms">
+ <h2 class="section-title">Terms & Conditions</h2>
+ <div class="content">
+  <h3>1. Acceptance</h3>
+  <p>By downloading or using Crescent Browser, you agree to these Terms. If you do not agree, do not use the application.</p>
+
+  <h3>2. Permitted Use</h3>
+  <p>You agree to use Crescent Browser lawfully and responsibly. You must not use the application to violate applicable laws, infringe rights or distribute malicious content.</p>
+
+  <h3>3. Third-Party Websites</h3>
+  <p>Crescent Browser allows access to third-party websites. Their content, availability, security, policies and services are controlled by their respective operators.</p>
+
+  <h3>4. No Guarantee</h3>
+  <p>The application is provided on an as-available basis. Features, compatibility and performance may vary by device, Android version and website.</p>
+
+  <h3>5. Intellectual Property</h3>
+  <p>The Crescent Browser name, branding and original materials are associated with Crescent Enterprises. Third-party trademarks and content remain the property of their respective owners.</p>
+
+  <h3>6. Updates</h3>
+  <p>Application updates may be published through the official distribution channels. Users should verify that downloads come from an official source.</p>
+
+  <h3>7. Limitation</h3>
+  <p>To the extent permitted by applicable law, Crescent Enterprises is not responsible for third-party website content, third-party service practices or damage arising from use of untrusted downloads or websites.</p>
+
+  <h3>8. Changes</h3>
+  <p>These Terms may be updated as the project evolves. Continued use after an update constitutes acceptance of the revised Terms to the extent permitted by law.</p>
+ </div>
+</section>
+
+<section class="alt" id="disclaimer">
+ <h2 class="section-title">Disclaimer</h2>
+ <div class="content">
+  <p>Crescent Browser is an independent Android browser project owned by Crescent Enterprises.</p>
+  <p>It is not affiliated with, endorsed by or officially connected to Google, Android, Chromium or any third-party AI provider unless expressly stated.</p>
+  <p>Third-party names, trademarks and logos belong to their respective owners. Website availability and compatibility may change without notice.</p>
+  <p>Ad blocking and privacy features do not guarantee complete anonymity, total security or the removal of all advertisements and trackers.</p>
+  <p>Users should download the application only from trusted official sources and review Android installation warnings carefully.</p>
+ </div>
+</section>
+
+<section id="contact">
+ <h2 class="section-title">Contact & Official Links</h2>
+ <p class="section-sub">For project information, releases and updates, use our official repository.</p>
+ <div class="grid">
+  <div class="card">
+   <div class="icon">🏢</div>
+   <h3>Owner</h3>
+   <p>Crescent Enterprises</p>
   </div>
-</section>
-
-<section class="about" id="about">
-  <h2 class="section-title">About Crescent Browser</h2>
-  <p>Crescent Browser is an Android web browser project focused on a clean interface, useful browsing tools and user privacy.</p>
-  <p>Our goal is to make everyday browsing simple, comfortable and accessible.</p>
-</section>
-
-<section class="download">
-  <h2 class="section-title">Your Next Browsing Experience Starts Here</h2>
-  <p>Get Crescent Browser for Android.</p>
-  <a class="btn" href="https://github.com/khans98297-cell/crescent-browser/releases/tag/v1.0.0">Get Crescent Browser</a>
+  <div class="card">
+   <div class="icon">💻</div>
+   <h3>GitHub Repository</h3>
+   <p><a href="https://github.com/khans98297-cell/crescent-browser">View the source repository ↗</a></p>
+  </div>
+  <div class="card">
+   <div class="icon">📦</div>
+   <h3>Official Releases</h3>
+   <p><a href="https://github.com/khans98297-cell/crescent-browser/releases">Download and view releases ↗</a></p>
+  </div>
+ </div>
+ <div class="notice" style="max-width:850px;margin:30px auto">
+  Official support email and business address will be added here once confirmed by Crescent Enterprises.
+ </div>
 </section>
 
 <footer>
-  <p>© 2026 Crescent Browser. All rights reserved.</p>
-  <p>Made with care 🌙</p>
-  <p><a href="https://github.com/khans98297-cell/crescent-browser">GitHub Repository</a></p>
+ <div class="logo">🌙 Crescent <span>Browser</span></div>
+ <p>Browse Beyond Boundaries.</p>
+ <p>Owned by Crescent Enterprises · Made in India 🇮🇳</p>
+ <div class="footerlinks">
+  <a href="#about">About</a>
+  <a href="#features">Features</a>
+  <a href="#privacy">Privacy Policy</a>
+  <a href="#terms">Terms</a>
+  <a href="#disclaimer">Disclaimer</a>
+  <a href="#contact">Contact</a>
+  <a href="https://github.com/khans98297-cell/crescent-browser">GitHub</a>
+ </div>
+ <p>© 2026 Crescent Enterprises. All rights reserved.</p>
+ <p>Made with care 🌙 in India.</p>
 </footer>
+
 </body>
 </html>
